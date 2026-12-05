@@ -65,7 +65,51 @@ const certData = [
     type: "cert",
     img: "Microsoft Excel_page-0001.jpg",
     pdf: "Microsoft Excel.pdf"
+  },
+  /* OJT certificate placeholder. Keep `pending: true` until you have the scan.
+     Then save it in /files as "OJT Certificate.pdf" and
+     "OJT Certificate_page-0001.jpg" and delete the `pending` line. */
+  {
+    name: "Certificate of Completion, On-the-Job Training",
+    issuer: "LTFRB Region XI",
+    year: "2026",
+    type: "cert",
+    img: "OJT Certificate_page-0001.jpg",
+    pdf: "OJT Certificate.pdf",
+    pending: true,
+    label: "OJT"
   }
+];
+
+/* ---------- Experience ----------
+   One entry per role, newest first. Add or delete entries freely and the
+   timeline draws itself. Each highlight becomes one bullet. */
+const experienceData = [
+  {
+    role: "On-the-Job Trainee, Technical Department",
+    company: "LTFRB Region XI (Land Transportation Franchising and Regulatory Board)",
+    period: "August 2026 – November 2026",
+    location: "Davao City, Philippines",
+    highlights: [
+      "Encoded confirmation papers and Provisional Authority (PA) documents, checking each entry against the source documents for accuracy.",
+      "Prepared documents for processing: attached stickers, scanned and printed files, and inserted PA documents into dockets for recordkeeping.",
+      "Contributed to a team project: built the login interface (front-end), coded a verification update, and cleaned project data.",
+      "Joined field work for OPLAN Byaheng Ayos: Undas 2026 (bus inspections at terminals)."
+    ],
+    tags: ["OJT", "Data Encoding", "Document Processing", "Front-End", "Data Cleaning"]
+  },
+  {
+    role: "Seminar Assistant",
+    company: "Exponentia Konsult Events Specialist",
+    period: "2022 – 2023",
+    location: "",
+    highlights: [
+      "Assisted in the conduct of seminars as part of the events team.",
+      "Prepared emails to be sent to potential clients."
+    ],
+    tags: ["Events", "Seminar Support", "Client Emails"]
+  },
+  
 ];
 
 /* ---------- Student org / leadership roles ----------
@@ -77,6 +121,13 @@ const leadershipData = [
   { role: "Officer", org: "Student Organization", year: "" }
 ];
 
+function makePlaceholder(label) {
+  const ph = document.createElement("div");
+  ph.className = "cert-placeholder";
+  ph.textContent = label || "CERT";
+  return ph;
+}
+
 function renderCards(data, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -85,24 +136,36 @@ function renderCards(data, containerId) {
     const card = document.createElement("div");
     card.className = "cert-card";
 
-    const img = document.createElement("img");
-    img.className = "cert-badge-img";
-    img.src = "files/" + b.img;
-    img.alt = b.name + " preview";
+    const pending = !!b.pending;
+    const href = pending ? "" : (b.pdf ? "files/" + b.pdf : (b.link || ""));
+    let media;
 
-    let media = img;
-    const href = b.pdf ? "files/" + b.pdf : (b.link || "");
+    if (pending) {
+      media = makePlaceholder(b.label);
+    } else {
+      const img = document.createElement("img");
+      img.className = "cert-badge-img";
+      img.src = "files/" + b.img;
+      img.alt = b.name + " preview";
+      img.addEventListener("error", function() {
+        img.replaceWith(makePlaceholder(b.label));
+      });
+      media = img;
 
-    if (href) {
-      const link = document.createElement("a");
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.className = "cert-link";
-      link.title = b.pdf ? "View certificate PDF" : "View verified badge on Credly";
-      link.appendChild(img);
-      media = link;
+      if (href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.className = "cert-link";
+        link.title = b.pdf ? "View certificate PDF" : "View verified badge on Credly";
+        link.appendChild(img);
+        media = link;
+      }
     }
+
+    const pillClass = pending ? "pill-pending" : (b.type === "cert" ? "pill-cert" : "pill-badge");
+    const pillText = pending ? "Coming soon" : (b.type === "cert" ? "Certification" : "Training Badge");
 
     const info = document.createElement("div");
     info.className = "cert-info";
@@ -110,15 +173,36 @@ function renderCards(data, containerId) {
       '<div class="cert-name">' + b.name + '</div>' +
       '<div class="cert-issuer">' + b.issuer + '</div>' +
       '<div class="cert-year">' + b.year + '</div>' +
-      '<span class="cert-pill ' + (b.type === "cert" ? "pill-cert" : "pill-badge") + '">' +
-        (b.type === "cert" ? "Certification" : "Training Badge") +
-      '</span>' +
+      '<span class="cert-pill ' + pillClass + '">' + pillText + '</span>' +
       (href ? '<a class="cert-verify" href="' + href + '" target="_blank" rel="noopener">' +
         (b.pdf ? "View certificate ↗" : "Verify on Credly ↗") + '</a>' : '');
 
     card.appendChild(media);
     card.appendChild(info);
     container.appendChild(card);
+  });
+}
+
+function renderExperience() {
+  const container = document.getElementById("experience-container");
+  if (!container) return;
+
+  experienceData.forEach(function(e) {
+    const bullets = e.highlights.map(function(h) { return "<li>" + h + "</li>"; }).join("");
+    const tags = (e.tags || []).map(function(t) { return '<span class="tag">' + t + "</span>"; }).join("");
+
+    const item = document.createElement("div");
+    item.className = "edu-item";
+    item.innerHTML =
+      '<div class="edu-marker-col"><div class="edu-dot"></div><div class="edu-line"></div></div>' +
+      '<div class="edu-card">' +
+        '<div class="edu-degree">' + e.role + '</div>' +
+        '<div class="edu-school">' + e.company + '</div>' +
+        '<div class="edu-year">' + [e.period, e.location].filter(Boolean).join(' · ') + '</div>' +
+        '<ul class="exp-list">' + bullets + '</ul>' +
+        (tags ? '<div class="project-tech">' + tags + '</div>' : '') +
+      '</div>';
+    container.appendChild(item);
   });
 }
 
@@ -296,7 +380,7 @@ function initStatCounters() {
     projectsEl.dataset.target = document.querySelectorAll(".project-card").length;
   }
   if (badgesEl) {
-    badgesEl.dataset.target = badgeData.length + certData.length;
+    badgesEl.dataset.target = badgeData.length + certData.filter(function(c) { return !c.pending; }).length;
   }
   if (leadershipEl) {
     leadershipEl.dataset.target = leadershipData.length;
@@ -338,6 +422,7 @@ function initStatCounters() {
 document.addEventListener("DOMContentLoaded", function() {
   renderCards(badgeData, "badges-container");
   renderCards(certData, "certs-container");
+  renderExperience();
   initScrollSpy();
   initThemeToggle();
   initCopyEmail();

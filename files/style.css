@@ -933,3 +933,40 @@ footer {
   .contact-links { grid-template-columns: 1fr; }
   .back-to-top { bottom: 1.25rem; right: 1.25rem; }
 }
+
+/* Experience */
+.exp-list {
+  margin: 0.9rem 0 0 1.1rem;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.exp-list li + li { margin-top: 0.35rem; }
+.exp-list li::marker { color: var(--accent); }
+
+.edu-card .project-tech { margin-top: 1rem; }
+
+/* Pending / missing certificate tile */
+.cert-placeholder {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px dashed var(--border-hi);
+  background: var(--faint);
+  color: var(--accent-hi);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.pill-pending { background: var(--faint); color: var(--muted); }
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 3px;
+}
