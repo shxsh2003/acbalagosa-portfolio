@@ -117,6 +117,85 @@ const leadershipData = [
   { role: "Officer", org: "Student Organization", year: "" }
 ];
 
+/* ---------- Tools ----------
+   One entry per tool. `key` is used by the Work Samples below to show the
+   small logo chips. Logos live in files/tools/. Edit `use` to change the caption. */
+const toolsData = [
+  { key: "lightroom",    name: "Adobe Lightroom", use: "Photo editing and color correction", img: "tools/lightroom.png" },
+  { key: "capcut",       name: "CapCut",          use: "Video editing",                      img: "tools/capcut.png" },
+  { key: "canva",        name: "Canva",           use: "Graphics, posts and presentations",  img: "tools/canva.png" },
+  { key: "vscode",       name: "VS Code",         use: "Web development",                    img: "tools/vscode.png" },
+  { key: "visualstudio", name: "Visual Studio",   use: "Software development",               img: "tools/visualstudio.webp" },
+  { key: "excel", name: "Microsoft Excel", use: "Spreadsheets, reports and data", img: "tools/excel.png" },
+  { key: "word", name: "Microsoft Word", use: "Documents and written reports", img: "tools/word.jpg" }
+];
+
+/* ---------- Work samples ----------
+   Samples are split into groups (Photo edits, Video edits, Websites). Each group
+   gets its own heading and its own row of cards.
+   - To add a website: copy one { ... } block inside the "Websites" group, paste it
+     after the last one (add a comma between blocks) and change the title, desc and link.
+   - `link`: paste a Google Drive or website link. Leave "" to show "Link coming soon".
+   - `img`: optional preview picture saved in files/ (example: "samples/site-2.png").
+   - `tools`: keys from toolsData above. */
+const workSamples = [
+  {
+    group: "Photo and video edits",
+    items: [
+      {
+        title: "Edit Works Sample",
+        kind: "Photo editing",
+        desc: "Before and after photo edits: color correction, retouching and style presets.",
+        link: "",
+        linkLabel: "View on Google Drive",
+        img: "",
+        tools: ["lightroom", "canva"]
+      },
+      {
+        title: "Video Edit Sample",
+        kind: "Video editing",
+        desc: "Short-form video edits with cuts, captions, transitions and music.",
+        link: "",
+        linkLabel: "Watch on Google Drive",
+        img: "",
+        tools: ["capcut"]
+      }
+    ]
+  },
+  {
+    group: "Websites",
+    items: [
+      {
+        title: "Finance Tracker Web App",
+        kind: "Website",
+        desc: "A personal finance website for tracking income, expenses and savings.",
+        link: "https://shxsh2003.github.io/FinanceTracker/",
+        linkLabel: "Visit website",
+        img: "Finance Tracker.png",
+        tools: ["vscode"]
+      },
+      {
+        title: "Website Sample 2",
+        kind: "Website",
+        desc: "Short description of this website.",
+        link: "",
+        linkLabel: "Visit website",
+        img: "",
+        tools: ["vscode"]
+      },
+      {
+        title: "Website Sample 3",
+        kind: "Website",
+        desc: "Short description of this website.",
+        link: "",
+        linkLabel: "Visit website",
+        img: "",
+        tools: ["vscode", "canva"]
+      }
+    ]
+  }
+];
+
 function makePlaceholder(label) {
   const ph = document.createElement("div");
   ph.className = "cert-placeholder";
@@ -176,6 +255,73 @@ function renderCards(data, containerId) {
     card.appendChild(media);
     card.appendChild(info);
     container.appendChild(card);
+  });
+}
+
+function renderTools() {
+  const container = document.getElementById("tools-container");
+  if (!container) return;
+
+  toolsData.forEach(function(t) {
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    card.innerHTML =
+      '<div class="tool-logo"><img src="files/' + t.img + '" alt="' + t.name + ' logo"></div>' +
+      '<div class="tool-name">' + t.name + '</div>' +
+      '<div class="tool-use">' + t.use + '</div>';
+    container.appendChild(card);
+  });
+}
+
+function renderSamples() {
+  const container = document.getElementById("samples-container");
+  if (!container) return;
+
+  workSamples.forEach(function(g) {
+    const group = document.createElement("div");
+    group.className = "sample-group";
+
+    const title = document.createElement("h3");
+    title.className = "sample-group-title";
+    title.textContent = g.group;
+    group.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "samples-grid";
+
+    g.items.forEach(function(w) {
+      const hasLink = !!w.link;
+      const card = document.createElement(hasLink ? "a" : "div");
+      card.className = "sample-card" + (hasLink ? "" : " is-pending");
+      if (hasLink) {
+        card.href = w.link;
+        card.target = "_blank";
+        card.rel = "noopener";
+      }
+
+      const thumb = w.img
+        ? '<img class="sample-img" src="files/' + w.img + '" alt="' + w.title + ' preview">'
+        : '<div class="sample-ph"><span>' + w.kind + '</span></div>';
+
+      const chips = (w.tools || []).map(function(k) {
+        const t = toolsData.find(function(x) { return x.key === k; });
+        return t ? '<span class="sample-chip"><img src="files/' + t.img + '" alt="">' + t.name + '</span>' : "";
+      }).join("");
+
+      card.innerHTML =
+        '<div class="sample-thumb">' + thumb + '</div>' +
+        '<div class="sample-body">' +
+          '<div class="sample-kind">' + w.kind + '</div>' +
+          '<h3>' + w.title + '</h3>' +
+          '<p class="sample-desc">' + w.desc + '</p>' +
+          '<div class="sample-chips">' + chips + '</div>' +
+          '<span class="sample-cta">' + (hasLink ? (w.linkLabel || "Open sample") + " ↗" : "Link coming soon") + '</span>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    group.appendChild(grid);
+    container.appendChild(group);
   });
 }
 
@@ -419,6 +565,8 @@ document.addEventListener("DOMContentLoaded", function() {
   renderCards(badgeData, "badges-container");
   renderCards(certData, "certs-container");
   renderExperience();
+  renderTools();
+  renderSamples();
   initScrollSpy();
   initThemeToggle();
   initCopyEmail();

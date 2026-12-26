@@ -927,7 +927,7 @@ footer {
 
 @media (max-width: 640px) {
   nav { padding: 0 1rem; }
-  .nav-links { gap: 1rem; overflow-x: auto; }
+  .nav-links { gap: 1rem; overflow-x: auto; min-width: 0; white-space: nowrap; scrollbar-width: none; margin: 0 0.75rem; }
   section { padding: 4rem 1rem 1rem; }
   .project-card { padding: 1rem; }
   .contact-links { grid-template-columns: 1fr; }
@@ -969,4 +969,148 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent-hi);
   outline-offset: 3px;
+}
+
+/* Section intro text */
+.section-intro { font-size: 14px; margin: -1rem 0 1.5rem; }
+
+/* Tools */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.3rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.tool-card:hover {
+  border-color: var(--accent-lo);
+  background: var(--bg-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.tool-logo {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  margin-bottom: 0.5rem;
+}
+
+.tool-logo img { width: 42px; height: 42px; object-fit: contain; display: block; }
+.tool-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.tool-use { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* Work samples */
+.samples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+a.sample-card:hover {
+  border-color: var(--accent-lo);
+  background: var(--bg-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.sample-thumb { aspect-ratio: 16 / 9; background: var(--faint); border-bottom: 1px solid var(--border); }
+.sample-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+.sample-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-lo), var(--faint));
+  color: var(--accent-hi);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sample-body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.2rem 1.2rem; }
+.sample-kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.sample-desc { font-size: 13.5px; margin-top: 0.2rem; }
+.sample-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+
+.sample-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 0.2rem 0.55rem 0.2rem 0.35rem;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+}
+
+.sample-chip img { width: 14px; height: 14px; border-radius: 3px; }
+
+.sample-cta {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-hi);
+}
+
+.sample-card.is-pending .sample-cta { color: var(--muted); }
+
+/* Stop the decorative hero glow from causing sideways scroll on phones */
+#hero { overflow-x: clip; }
+
+/* Work sample groups */
+.sample-group + .sample-group { margin-top: 2.5rem; }
+
+.sample-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.sample-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
 }
