@@ -76,7 +76,6 @@ const certData = [
     type: "cert",
     img: "OJT Certificate_page-0001.jpg",
     pdf: "OJT Certificate.pdf",
-    pending: true,
     label: "OJT"
   }
 ];
