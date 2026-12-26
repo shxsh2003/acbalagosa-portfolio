@@ -66,15 +66,12 @@ const certData = [
     img: "Microsoft Excel_page-0001.jpg",
     pdf: "Microsoft Excel.pdf"
   },
-  /* OJT certificate placeholder. Keep `pending: true` until you have the scan.
-     Then save it in /files as "OJT Certificate.pdf" and
-     "OJT Certificate_page-0001.jpg" and delete the `pending` line. */
   {
     name: "Certificate of Completion, On-the-Job Training",
     issuer: "LTFRB Region XI",
     year: "2026",
     type: "cert",
-    img: "OJT Certificate_page-0001.jpg",
+    img: "OJT Certificate_page-0001.jpeg",
     pdf: "OJT Certificate.pdf",
     label: "OJT"
   }
